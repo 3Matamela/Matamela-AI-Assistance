@@ -1,49 +1,66 @@
 
 # ==================================
 # JARVIS AI ASSISTANT
-# Version 1.0
-# Created by Wanani & Mudodzwa Digitals
+# Version 2.0
+# Wanani & Mudodzwa Digitals
 # ==================================
 
 import datetime
 
+
 def start_jarvis():
-    print("=" * 40)
-    print("       JARVIS AI ASSISTANT")
-    print("=" * 40)
 
-    name = input("What should I call you? ")
+    print("=" * 45)
+    print("          JARVIS AI ASSISTANT")
+    print("             Version 2.0")
+    print("=" * 45)
 
-    print(f"\nHello {name}. I am JARVIS.")
-    print("Your personal assistant is now online.")
+    name = input("\nWhat should I call you? ")
+
+    print(f"\nWelcome back, {name}.")
+    print("JARVIS is online. How can I assist you?")
 
     while True:
-        command = input("\nHow can I help you? ").lower()
 
-        if command == "hello":
-            print("Hello! How can I assist you?")
+        command = input("\nYou: ").strip().lower()
 
-        elif command == "time":
-            current_time = datetime.datetime.now()
-            print("The current time is:", current_time.strftime("%H:%M:%S"))
-
-        elif command == "date":
-            today = datetime.date.today()
-            print("Today's date is:", today)
-
-        elif command == "help":
-            print("Available commands:")
-            print("- hello")
-            print("- time")
-            print("- date")
-            print("- exit")
-
-        elif command == "exit":
-            print("Shutting down. Goodbye!")
+        if command in ["exit", "quit", "shutdown"]:
+            print("JARVIS: Shutting down. Goodbye!")
             break
 
+        elif any(word in command for word in ["time", "clock"]):
+            current_time = datetime.datetime.now()
+            print("JARVIS:", current_time.strftime("The time is %H:%M:%S"))
+
+        elif any(word in command for word in ["date", "day"]):
+            today = datetime.date.today()
+            print("JARVIS: Today's date is", today)
+
+        elif any(word in command for word in [
+            "hello", "hi", "hey",
+            "good morning", "good afternoon", "good evening"
+        ]):
+            print("JARVIS: Hello! It is good to hear from you.")
+
+        elif "how are you" in command:
+            print("JARVIS: All systems are running smoothly!")
+
+        elif "who are you" in command:
+            print("JARVIS: I am JARVIS, your personal AI assistant.")
+
+        elif command in ["help", "commands"]:
+            print("""
+JARVIS COMMANDS:
+
+1. Greetings
+2. Time
+3. Date
+4. How are you?
+5. Who are you?
+6. Exit
+""")
+
         else:
-            print("I don't understand that command yet.")
+            print("JARVIS: I don't understand that yet.")
 
 start_jarvis()
-
